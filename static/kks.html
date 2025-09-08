@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+
+.container {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #f7f7f7;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+input[type="number"] {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    height: 40px;
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #3e8e41;
+}
+
+#total-amount {
+    margin-top: 20px;
+}
+    </style>
+
+    </script>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Tip Calculator</h2>
+        <input type="number" id="bill-amount" placeholder="Bill Amount">
+        <input type="number" id="tip-percentage" placeholder="Tip Percentage (%)">
+        <button id="calculate-tip">Calculate Tip</button>
+        <p id="total-amount"></p>
+    </div>
+    <script>
+document.getElementById("calculate-tip").addEventListener("click", function() {
+    const billAmount = parseFloat(document.getElementById("bill-amount").value);
+    const tipPercentage = parseFloat(document.getElementById("tip-percentage").value);
+
+    if (billAmount === 0 || tipPercentage === 0) {
+        alert("Please enter valid values for both fields.");
+        return;
+    }
+
+    const tipAmount = (billAmount * tipPercentage) / 100;
+    const totalAmount = billAmount + tipAmount;
+
+    document.getElementById("total-amount").textContent = `Total Amount: $${totalAmount.toFixed(2)}`;
+});
+</script>
+</body>
+
+</html>
+
